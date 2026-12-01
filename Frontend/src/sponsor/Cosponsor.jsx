@@ -58,7 +58,7 @@ const SPONSORS = [
 ]
 
 const FORM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSfAXf50qBqTVxUhnPDSKjN0huIuy3TSXYS3xLTWqP07Nkz0kw/viewform?usp=publish-editor'
+  'https://docs.google.com/forms/d/1Brqklctndlwo7pLzTwCJ_obsMmxg0SwpFOtUL-P8hzQ/edit'
 
 /* ------------------------------------------------------------------ */
 /*  HOOK — cursor-driven 3D tilt                                       */

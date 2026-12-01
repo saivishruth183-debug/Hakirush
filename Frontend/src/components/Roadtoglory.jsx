@@ -12,6 +12,7 @@ import {
   useInView,
 } from 'framer-motion';
 import { ArrowRight, BadgeCheck, BarChart3, ChevronDown, ChevronLeft, ChevronRight, Crown, Download, Medal, Sparkles, Trophy, Users2, X } from 'lucide-react';
+import brochurePdf from '../assets/Brochure/HAKIRUSH_BROUCHER.pdf';
 
 const GOLD = '#D4AF37';
 const SILVER = '#C7CBD1';
@@ -334,6 +335,8 @@ const PORTAL_API_URL = (import.meta.env.VITE_PORTAL_API_URL || 'https://hakirush
 const toEntry = (row) => ({
   rank: row.rank,
   name: row.name,
+  logo: row.logo || row.logoUrl || row.companyLogo || row.image || row.avatar || null,
+  // company logo from the portal (accepts whichever field name the API uses)
   logo: row.logo || row.logoUrl || row.companyLogo || row.image || row.avatar || null,
   played: row.played ?? 0,
   won: row.won ?? 0,
@@ -861,7 +864,10 @@ const formatXP = (n) => n.toLocaleString('en-IN');
 /* Team crest — initials on a ring; podium tiers get a slowly turning foil ring */
 const Crest = ({ name, logo, size = 40, tier, spin = false }) => {
   const reduceMotion = useReducedMotion();
-  const [logoFailed, setLogoFailed] = useState(false); const showLogo = logo && !logoFailed; const color = tier ? tier.color : '#8E8E8E';
+  const [logoFailed, setLogoFailed] = useState(false);
+  const showLogo = logo && !logoFailed;
+  const color = tier ? tier.color : '#8E8E8E';
+
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <motion.span
@@ -883,7 +889,18 @@ const Crest = ({ name, logo, size = 40, tier, spin = false }) => {
           boxShadow: tier ? `inset 0 0 ${size * 0.25}px ${color}33` : 'none',
         }}
       >
-        {showLogo ? <img src={logo} alt={`${name} logo`} loading="lazy" draggable={false} onError={() => setLogoFailed(true)} className="h-full w-full object-contain p-[12%]" /> : initials(name)}
+        {showLogo ? (
+          <img
+            src={logo}
+            alt={`${name} logo`}
+            loading="lazy"
+            draggable={false}
+            onError={() => setLogoFailed(true)}
+            className="h-full w-full object-contain p-[12%]"
+          />
+        ) : (
+          initials(name)
+        )}
       </span>
     </div>
   );
@@ -937,7 +954,7 @@ const PodiumColumn = ({ entry, progress }) => {
             className="absolute -inset-3 rounded-full opacity-60 blur-xl transition-opacity duration-500 group-hover:opacity-100"
             style={{ background: `${tier.color}${isFirst ? '55' : '33'}` }}
           />
-          <Crest name={entry.name} logo={entry.logo} size={cfg.crest} tier={tier} spin />
+          <Crest name={entry.name} logo={entry.logo} logo={entry.logo} size={cfg.crest} tier={tier} spin />
           <span
             className="absolute -bottom-2 left-1/2 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full text-[11px] font-black text-[#0D0D0D]"
             style={{ background: `linear-gradient(135deg, ${tier.color}, ${tier.color}BB)`, boxShadow: `0 0 12px ${tier.color}88` }}
@@ -1449,7 +1466,7 @@ const TeamProfileModal = ({ entry, entries, updatedAt, onClose, onSelect }) => {
                           </motion.div>
                         )}
                         <div className="absolute -inset-6 rounded-full blur-2xl" style={{ background: `${color}40` }} />
-                        <Crest name={entry.name} logo={entry.logo} size={128} tier={tier || { color: RED }} spin />
+                        <Crest name={entry.name} logo={entry.logo} logo={entry.logo} size={128} tier={tier || { color: RED }} spin />
                         <span
                           className="absolute -bottom-3 left-1/2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full text-base font-black text-[#0D0D0D]"
                           style={{ background: `linear-gradient(135deg, ${color}, ${color}BB)`, boxShadow: `0 0 18px ${color}AA` }}
@@ -1694,10 +1711,14 @@ const CTABanner = () => {
                 </span>
               </motion.button>
             </div>
-            <button className="group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.04] px-7 py-3.5 text-center text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#D4AF37]/50 hover:bg-white/[0.08] sm:w-auto">
+            <a
+              href={brochurePdf}
+              download="HAKIRUSH BROUCHER.pdf"
+              className="group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.04] px-7 py-3.5 text-center text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#D4AF37]/50 hover:bg-white/[0.08] sm:w-auto"
+            >
               <Download size={15} className="text-[#A8A8A8] transition-colors group-hover:text-[#D4AF37]" />
               Download Brochure
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -1899,12 +1920,7 @@ const Roadtoglory = () => {
                     className="relative flex cursor-pointer items-center gap-4 overflow-hidden rounded-[16px] border p-4 outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                     style={{ borderColor: `${GOLD}40`, background: `linear-gradient(135deg, ${GOLD}12, #171717)` }}
                   >
-                    <div
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-bold text-[#0D0D0D]"
-                      style={{ background: `linear-gradient(135deg, ${GOLD}, ${GOLD}CC)`, boxShadow: `0 0 22px ${GOLD}55` }}
-                    >
-                      <Crest name={leader.name} logo={leader.logo} size={48} tier={{ color: GOLD }} />
-                    </div>
+                    <Crest name={leader.name} logo={leader.logo} size={48} tier={{ color: GOLD }} />
                     <div>
                       <div className="flex items-center gap-1.5 text-base font-semibold text-white">
                         <Crown size={14} style={{ color: GOLD }} />

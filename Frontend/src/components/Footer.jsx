@@ -49,7 +49,7 @@ const SOCIALS = [
 const ADDRESS = 'No. 472/7 Balaji Arcade, A.V.S. Compound, Ejipura, Koramangala, Bengaluru - 560095.'
 
 const CONTACTS = [
-  { icon: Mail, label: 'support@hakirush.com', href: 'mailto:support@hakirush.com' },
+  { icon: Mail, label: 'admin@hakirush.com', href: 'mailto:admin@hakirush.com' },
   { icon: Phone, label: '+91 7997110210', href: 'tel:+917997110210' },
   {
     icon: MapPin,
